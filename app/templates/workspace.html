@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ document.name }} – LegalLens{% endblock %}
+{% block content %}
+<div id="ws" class="workspace" data-id="{{ document.id }}" data-pages="{{ document.page_count }}" data-status="{{ document.status }}">
+  <section class="viewer card" aria-label="PDF viewer">
+    <div class="toolbar">
+      <button class="btn ghost" id="prev" title="Previous page">‹</button>
+      <label>Page <input id="pageInput" type="number" min="1" max="{{ document.page_count }}" value="1"> / {{ document.page_count }}</label>
+      <button class="btn ghost" id="next" title="Next page">›</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="zoomOut" title="Zoom out">−</button>
+      <span id="zoomLabel">100%</span>
+      <button class="btn ghost" id="zoomIn" title="Zoom in">+</button>
+      <a class="btn ghost" href="/api/documents/{{ document.id }}/file" target="_blank" rel="noopener">Open PDF</a>
+    </div>
+    <div class="stage" id="stage">
+      <div class="sheet" id="sheet"><img id="pageImage" alt="Document page"><div id="highlights"></div></div>
+    </div>
+  </section>
+  <section class="assistant card" aria-label="AI assistant">
+    <div class="assistant-head">
+      <h2 title="{{ document.name }}">{{ document.name }}</h2>
+      <a class="btn ghost" href="/insights/{{ document.id }}">Insights</a>
+      <div class="convbar">
+        <select id="convSelect" aria-label="Conversation history"></select>
+        <button class="btn ghost" id="newConv">New</button>
+        <button class="btn ghost danger" id="delConv">Delete</button>
+      </div>
+    </div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div class="suggestions" id="suggestions">
+      <button>Summarize this agreement.</button>
+      <button>Explain the termination clause.</button>
+      <button>What are the payment conditions?</button>
+      <button>What happens if either party violates the agreement?</button>
+    </div>
+    <form id="chatForm" class="composer">
+      <textarea id="question" rows="2" maxlength="1000" placeholder="Ask about this document…" required></textarea>
+      <button class="btn" id="send">Send</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/workspace.js"></script><script src="/static/js/chat.js"></script>{% endblock %}

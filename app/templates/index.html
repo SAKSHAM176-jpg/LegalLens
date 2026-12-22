@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}LegalLens – Understand your legal documents{% endblock %}
+{% block body %}
+<header class="topnav">
+  <a class="brand" href="/"><img src="/static/images/logo.svg" alt="">LegalLens</a>
+  <nav><a href="#features">Features</a><a href="#preview">Preview</a><a href="/dashboard">Workspace</a></nav>
+</header>
+<section class="hero">
+  <h1>Understand Your Legal Documents. Instantly.</h1>
+  <p>Upload a rental agreement, employment contract or insurance policy and ask questions in plain English.
+     Every answer points to the page and clause it came from.</p>
+  <a class="btn big" href="/dashboard">Get Started</a>
+</section>
+<section id="features" class="features">
+  <article class="card"><h3>Answers with receipts</h3><p>Click a citation to jump to the page and see the clause highlighted.</p></article>
+  <article class="card"><h3>Finds the right clause</h3><p>Searches by meaning and by exact words, then reranks the results.</p></article>
+  <article class="card"><h3>Says when it doesn't know</h3><p>If the document does not cover your question, LegalLens tells you.</p></article>
+  <article class="card"><h3>One-click overview</h3><p>Parties, dates, payments, termination, penalties and deposit, with sources.</p></article>
+</section>
+<section id="preview" class="preview">
+  <h2>Your document and its answers, side by side</h2>
+  <div class="mock card" aria-label="Illustration of the workspace">
+    <div class="mock-doc"><b>8. Termination</b><span></span><span></span><mark>8.2 Either party may terminate by giving 30 days' written notice.</mark><span></span><span></span></div>
+    <div class="mock-chat"><div class="bubble user">What is the notice period?</div><div class="bubble">You need to give 30 days' written notice.</div><div class="chip">Page 5 · Clause 8.2</div></div>
+  </div>
+  <p class="muted">Illustration with sample text.</p>
+</section>
+<footer class="footer">LegalLens helps you understand documents. It is not a substitute for professional legal advice.</footer>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Settings – LegalLens{% endblock %}
+{% block content %}
+<header class="pagehead"><h1>Settings</h1></header>
+<div class="grid wide">
+  <section class="card"><h3>Connection status</h3><dl id="connections"></dl><button class="btn ghost" id="testGroq">Test Groq connection</button></section>
+  <section class="card"><h3>Storage</h3><dl id="storage"></dl></section>
+  <section class="card">
+    <h3>Answering</h3>
+    <form id="settingsForm">
+      <label>Passages per answer <input type="number" name="top_k" min="1" max="10" required></label>
+      <label><input type="checkbox" name="rerank_enabled"> Rerank search results</label>
+      <label><input type="checkbox" name="query_rewrite_enabled"> Rewrite follow-up questions (uses one extra Groq request)</label>
+      <button class="btn">Save settings</button>
+    </form>
+  </section>
+  <section class="card"><h3>Privacy</h3><p>Files and history stay on this computer. Text chunks are stored in your Qdrant instance, and retrieved passages are sent to Groq to answer questions.</p><button class="btn ghost danger" id="clearHistory">Clear conversation history</button></section>
+  <section class="card"><h3>About</h3><dl id="about"></dl></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/settings.js"></script>{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LegalLens{% endblock %}</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img src="/static/images/logo.svg" alt="">LegalLens</a>
+    <nav>
+      <a href="/dashboard" class="{{ 'on' if active == 'dashboard' }}">Dashboard</a>
+      <a href="/dashboard#documents" class="{{ 'on' if active == 'documents' }}">My Documents</a>
+      <a href="/dashboard#conversations">Recent Conversations</a>
+      <a href="/settings" class="{{ 'on' if active == 'settings' }}">Settings</a>
+    </nav>
+    <p class="sidenote">For understanding documents. Not legal advice.</p>
+  </aside>
+  <main class="content">{% block content %}{% endblock %}</main>
+</div>
+{% endblock %}
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

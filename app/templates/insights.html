@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Insights – {{ document.name }}{% endblock %}
+{% block content %}
+<div id="insights" data-id="{{ document.id }}">
+  <header class="pagehead">
+    <div><h1>Document insights</h1><p class="muted">{{ document.name }}</p></div>
+    <div><a class="btn ghost" href="/workspace/{{ document.id }}">Back to document</a> <button class="btn" id="generate">Generate insights</button></div>
+  </header>
+  <p id="insightStatus" class="notice" hidden></p>
+  <div id="sections" class="grid wide"></div>
+  <p class="muted">Built from the passages most relevant to each topic, so lists may not be complete. Check the cited pages. This is not legal advice.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/insights.js"></script>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – LegalLens{% endblock %}
+{% block content %}
+<header class="pagehead">
+  <h1>Your Legal Workspace</h1>
+  <button class="btn" id="uploadBtn">Upload document</button>
+</header>
+<label id="dropzone" class="dropzone" for="fileInput">
+  <strong>Drag and drop a PDF here</strong><span>or click to choose a file</span>
+</label>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+<section id="documents">
+  <h2>Recently uploaded documents</h2>
+  <div id="docGrid" class="grid"></div>
+</section>
+<section id="conversations">
+  <h2>Recent conversations</h2>
+  <div id="convList" class="list"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/dashboard.js"></script>{% endblock %}
